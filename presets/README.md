@@ -6,7 +6,7 @@
 
 | 目录 | 机制 | 适用 DSH 版本 | 在本机的状态 |
 |---|---|---|---|
-| [`task-planning-bundle/`](task-planning-bundle/) | **声明式 preset**：bundle 补丁插入一行 `@deepseek-ai/dsh-agent-preset`，`config.plugins` 内联工具行；用插件管理器装进 profile | **0.2.x（本机运行版本）** | ✅ 本任务的交付物，待人工安装 |
+| [`task-planning-bundle/`](task-planning-bundle/) | **声明式 preset**：bundle 补丁插入一行 `@deepseek-ai/dsh-agent-preset`，`config.plugins` 内联工具行；用插件管理器装进 profile | **0.2.x – 0.3.x（v1.4.0 起；当前运行 0.3.0-rc.2）** | ✅ 本任务的交付物，待人工安装 |
 | [`task-planning/`](task-planning/) | **目录型 preset**：`<home>\.agent-presets\<id>\agent.cordis.yml` + `preset.yml`，整目录复制到用户层 | 0.1.x | ⚠️ 无效：新版 registry **不扫描目录**，已复制到 `%USERPROFILE%\.dsh\.agent-presets\task-planning\` 的那份是死数据 |
 
 ## 两个机制的关键差别（决定任务 02–09 怎么写）
@@ -27,8 +27,8 @@
 ```text
 presets/
 ├── README.md                       ← 本文件
-├── task-planning-bundle/           ← 新版交付物（0.2.x）
-│   ├── package.json                #   dsh.bundle.patch → ./cordis.patch.yml（version 1.3.0）
+├── task-planning-bundle/           ← 新版交付物（0.2.x – 0.3.x）
+│   ├── package.json                #   dsh.bundle.patch → ./cordis.patch.yml（version 1.4.0；engines.dsh >=0.2.0-0 <0.4.0-0）
 │   ├── cordis.patch.yml            #   insert: @deepseek-ai/dsh-agent-preset（task-planning）+ touch 记录
 │   ├── PROMPT.md                   #   模式系统提示词正文（任务 04，哨兵 v11）
 │   ├── plugins/token-estimator/    #   本地工具插件：estimate_tokens / usage_report（任务 03，含 ×20 校准）

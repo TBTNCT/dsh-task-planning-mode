@@ -5,6 +5,35 @@
 
 ---
 
+## [1.4.0] - 2026-12-15
+
+### 变更
+
+- **适配 DSH 0.3.x（0.3.0-rc.2）**：
+  - `presets/task-planning-bundle/package.json`：`engines.dsh` 由 `>=0.2.0-0 <0.3.0-0` 放宽为
+    `>=0.2.0-0 <0.4.0-0`（0.2.x 与 0.3.x 一并覆盖，0.4.0 起不再声明支持）；`version` 1.3.0 → 1.4.0。
+  - `presets/task-planning-bundle/plugins/token-estimator/index.js`：运行时计量改走
+    `sessionProjections.getProjections(session)`（0.3.x 起 `snapshot()` 已标记 `@deprecated` 并转调它）；
+    0.2.x 没有 `getProjections` 时回退到 `snapshot()`，两条路径读同一份 `tokenUsage` 数据。
+    估算公式、×20 校准、6000 万阈值与两个工具的 schema 均未变。
+  - `presets/task-planning-bundle/cordis.patch.yml`：新增 `touch` 记录（v1.4.0，触发 preset 重组），
+    注释里的适用版本改为 0.2.x – 0.3.x；preset 行集（顶层 16 行 / 展开 19 行）未改。
+
+### 文档
+
+- 三份 README、`presets/README.md`、`presets/task-planning-bundle/README.md`：适用版本改为 0.2.x – 0.3.x，
+  bundle 版本号改为 1.4.0，补 0.3.0-rc.2 的验证口径（配置/schema 级校验；运行期界面验证留给人工）。
+- `PROMPT.md`、`SKILL.md`、`assets/task-flow.html` 内容未改（哨兵仍为 v11）。
+
+### 验证
+
+- DSH 0.3.0-rc.2 下：按运行方 `!!js` 口径解析 `cordis.patch.yml` 成功，`config.plugins` 16 行；
+  逐行用各包 `Config` 校验 **16/16 通过**；`estimate_tokens` / `usage_report` 的 output 与 parameters schema
+  经 `assertSupportedJsonSchema` / `assertObjectJsonSchema` 全部通过；`estimate_tokens` 实算与 v1.3.0 基准一致。
+- `engines.dsh` 新范围在 DSH 同款 semver 判定（`includePrerelease: true`）下接受 0.3.0-rc.2、拒绝 0.4.0。
+
+---
+
 ## [1.3.0] - 2026-11-12
 
 ### 变更

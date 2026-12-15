@@ -51,8 +51,8 @@
 
 ### 路线 A（推荐，本机实测可用）：用插件管理器装 bundle 包
 
-适用 **DSH 0.2.x**（本机桌面端实测版本：宿主 `@deepseek-ai/dsh-desktop 0.2.0-rc.2`，
-asar 内 `@deepseek-ai/dsh-web-app@0.2.1-alpha.1`）。本模式以 **bundle 包**形式分发。
+适用 **DSH 0.2.x – 0.3.x**（0.2.x 为原始实测环境：宿主 `@deepseek-ai/dsh-desktop 0.2.0-rc.2`，
+asar 内 `@deepseek-ai/dsh-web-app@0.2.1-alpha.1`；v1.4.0 起同时适配 0.3.0-rc.2，见第六节）。本模式以 **bundle 包**形式分发。
 
 在 DSH **桌面端**里：
 
@@ -177,11 +177,12 @@ powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 
 | 项 | 值 |
 |---|---|
-| DSH 桌面端宿主 | `@deepseek-ai/dsh-desktop 0.2.0-rc.2`；asar 内 `@deepseek-ai/dsh-web-app@0.2.1-alpha.1` |
-| profile 依赖树 | `@deepseek-ai/* 0.1.5-rc.2`（本机 desktop profile 实测） |
+| DSH 桌面端宿主（0.2.x 实测） | `@deepseek-ai/dsh-desktop 0.2.0-rc.2`；asar 内 `@deepseek-ai/dsh-web-app@0.2.1-alpha.1` |
+| DSH 0.3.x 适配（v1.4.0） | `@deepseek-ai/dsh 0.3.0-rc.2`：16 行子插件 Config 全部通过；两个工具的 output/parameters schema 通过 `assertSupportedJsonSchema` / `assertObjectJsonSchema`；`sessionProjections.getProjections` 可用并保留 `snapshot` 回退 |
+| profile 依赖树 | `@deepseek-ai/* 0.1.5-rc.2`（0.2.x 本机 desktop profile 实测） |
 | 操作系统 | Windows（Windows PowerShell **5.1**，不是 7） |
 | Node.js | v24.20.0 |
-| 实测方式 | 装进 desktop profile → 重启桌面端 → 新开会话 → 模式选择器出现「任务规划」→ 模式内工具逐个实测 |
+| 实测方式 | 装进 desktop profile → 重启桌面端 → 新开会话 → 模式选择器出现「任务规划」→ 模式内工具逐个实测（0.3.0-rc.2 为配置与 schema 级校验，运行期界面验证留给人工） |
 
 **未在 macOS / Linux 实测。** 本模式依赖的 shell 工具行按平台二选一（`tool-pwsh` / `tool-bash`），
 理论上跨平台可用，但**没有实测过**，请按"未验证"对待。
@@ -207,7 +208,7 @@ powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 - **preset 的信任等级等价于 shell 访问。** 一个 preset 就是一份"组装"：它可以挂载任意工具、
   注入任意系统提示词、随包携带任意本地代码。**从不可信来源拿 preset，等于让对方在你机器上执行任意组合。**
 - 本仓库的 bundle 包**自带 1 个本地 JS 文件**（`plugins/token-estimator/index.js`，token 估算器），
-  纯 ESM、**零第三方依赖**、只 import `node:` 内置模块。**装之前建议自己读一遍**（578 行，中文注释）。
+  纯 ESM、**零第三方依赖**、只 import `node:` 内置模块。**装之前建议自己读一遍**（581 行，中文注释）。
 - 新增的流程图模板（`skills/planning-templates/assets/task-flow.html`）**零外链**：没有 CDN、没有远程字体、
   没有内嵌脚本来源；点击改的状态**只写进本机浏览器的 `localStorage`**，不上传、不联网。
 - 本模式**不会**写你工作区之外的文件；产物边界写死在提示词的硬约束 ⑪ 里。

@@ -14,7 +14,7 @@
 
 | 步骤 | 做什么 |
 |---|---|
-| 1. 装 | DSH 0.2.x：桌面端 →「插件」→「添加插件」→ 粘贴 `presets/task-planning-bundle/` 的绝对路径 → 安装 → 立即启用。详见 [README.zh.md](README.zh.md) 第三节 |
+| 1. 装 | DSH 0.2.x – 0.3.x：桌面端 →「插件」→「添加插件」→ 粘贴 `presets/task-planning-bundle/` 的绝对路径 → 安装 → 立即启用。详见 [README.zh.md](README.zh.md) 第三节 |
 | 2. 用 | 新开会话 → 模式选择器选「**任务规划**」→ 直接说你的想法 → 回答它的提问 → 说「**停，开始规划**」 |
 | 3. 做 | 按产出里的 `docs/工作流程/00-总览与使用说明.md`，**一个任务一个新对话**，整段复制每个任务文件第三节的提示词；**动手前先双击 `00-任务执行流程图.html`** 看全貌 |
 
@@ -78,7 +78,7 @@
 ## 目录结构
 
 ```text
-presets/task-planning-bundle/  模式本体（0.2.x 交付物：cordis.patch.yml + PROMPT.md + plugins/ + skills/）
+presets/task-planning-bundle/  模式本体（0.2.x – 0.3.x 交付物：cordis.patch.yml + PROMPT.md + plugins/ + skills/）
 presets/task-planning/         0.1.x 旧机制留档（本机不生效，仅作对照）
 tools/                         开源前隐私门禁（privacy-scan / privacy-sanitize / privacy-check）
 install.ps1 / uninstall.ps1    安装与卸载脚本（不含任何个人绝对路径）

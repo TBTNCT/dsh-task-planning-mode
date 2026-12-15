@@ -257,14 +257,17 @@ function estimate(stage, scaleRaw) {
 function readRuntimeUsage(ctx, session) {
   const reasons = [];
 
-  // ① sessionProjections.snapshot(session).values.tokenUsage
+  // ① sessionProjections.getProjections(session).values.tokenUsage
   //    证据：@deepseek-ai/dsh-session-projection README.zh.md「注册与读取」一节
-  //    （snapshot(session) → { asOfSeq, values }）；tokenUsage 字段见
+  //    （getProjections(session) → { asOfSeq, values, meta }）；tokenUsage 字段见
   //    @deepseek-ai/dsh-token-meter/lib/types/usage-projection.d.ts:12-29。
+  //    DSH 0.3.x 起 snapshot() 已标记 @deprecated 并转调 getProjections()；这里优先用
+  //    getProjections()，旧版（0.2.x）没有该方法时回退到 snapshot()，两条路径读同一份数据。
   try {
     const sp = ctx && typeof ctx.get === "function" ? ctx.get("sessionProjections") : undefined;
-    if (sp && typeof sp.snapshot === "function" && session) {
-      const snap = sp.snapshot(session);
+    const readSnap = sp && (typeof sp.getProjections === "function" ? sp.getProjections.bind(sp) : typeof sp.snapshot === "function" ? sp.snapshot.bind(sp) : undefined);
+    if (readSnap && session) {
+      const snap = readSnap(session);
       const values = snap && snap.values ? snap.values : undefined;
       const usage = values ? values.tokenUsage : undefined;
       if (usage && typeof usage === "object") {
@@ -274,7 +277,7 @@ function readRuntimeUsage(ctx, session) {
         const cacheWrite = intOr(usage.cacheWriteTokens, 0, 0);
         return {
           available: true,
-          source: "sessionProjections.tokenUsage（完整持久日志口径）",
+          source: "sessionProjections.tokenUsage（完整持久日志口径；getProjections/snapshot 同一数据）",
           used: uncached + output,
           detail: {
             uncachedInputTokens: uncached,
@@ -288,7 +291,7 @@ function readRuntimeUsage(ctx, session) {
       }
       reasons.push("sessionProjections 可用但未提供 tokenUsage 单元");
     } else {
-      reasons.push(sp ? "缺少当前会话句柄" : "sessionProjections 服务不可见");
+      reasons.push(!sp ? "sessionProjections 服务不可见" : (!readSnap ? "sessionProjections 未提供 getProjections/snapshot" : "缺少当前会话句柄"));
     }
   } catch (err) {
     reasons.push(`读取 sessionProjections 失败：${err && err.message ? err.message : String(err)}`);

@@ -1,6 +1,6 @@
 # task-planning-bundle · 「任务规划」模式的 DSH bundle 包（新版机制）
 
-> **适用**：DSH 0.2.x（声明式 preset：`@deepseek-ai/dsh-agent-preset` + `@deepseek-ai/dsh-agent-preset-registry`）
+> **适用**：DSH 0.2.x – 0.3.x（声明式 preset：`@deepseek-ai/dsh-agent-preset` + `@deepseek-ai/dsh-agent-preset-registry`；v1.4.0 起已在 0.3.0-rc.2 上通过 16 行 Config 与工具 schema 校验）
 > **不适用**：DSH 0.1.x 的目录机制（那套见 [`../task-planning/`](../task-planning/)，在本机运行版本上是死数据，见 [`../../docs/实施记录/01-预设机制冲突-运行时版本不符.md`](../../docs/实施记录/01-预设机制冲突-运行时版本不符.md)）
 > **本包自带 4 样东西**（其余 preset 子插件全部来自 DSH 安装自带的包）：
 > ① `cordis.patch.yml`（组合补丁）；② `PROMPT.md`（模式系统提示词正文，任务 04，由 persona 行的 `!!js` 按包名读入）；
@@ -64,7 +64,7 @@ static Config = z.object({
    ```
 
    （安装对话框接受「包名（可带版本）、Git 地址、压缩包或本地绝对路径」，本地路径会直接读本目录的 `package.json`。）
-4. 等 Host 读出 `dsh-task-planning-preset` 与版本 `1.3.0`，点 **安装**，等 pnpm 跑完。
+4. 等 Host 读出 `dsh-task-planning-preset` 与版本 `1.4.0`，点 **安装**，等 pnpm 跑完。
 5. 安装完成界面点 **立即启用**（或回插件列表打开该组合包的开关）。
 6. **新开一个会话**，模式选择器里应出现「**任务规划**」。
    - 若没有：**重启桌面端**再新开会话（未启用 HMR 的 profile，组合变更保留到重启）。

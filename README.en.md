@@ -58,8 +58,8 @@ What you get:
 
 ### Route A (recommended, verified on the maintainer's machine): install the bundle via the plugin manager
 
-For **DSH 0.2.x** (measured host version: `@deepseek-ai/dsh-desktop 0.2.0-rc.2`, with
-`@deepseek-ai/dsh-web-app@0.2.1-alpha.1` inside the asar). This mode ships as a **bundle package**.
+For **DSH 0.2.x – 0.3.x** (0.2.x was the original measured environment: `@deepseek-ai/dsh-desktop 0.2.0-rc.2`, with
+`@deepseek-ai/dsh-web-app@0.2.1-alpha.1` inside the asar; since v1.4.0 the bundle also targets 0.3.0-rc.2 — see section 6). This mode ships as a **bundle package**.
 
 In the DSH **desktop app**:
 
@@ -198,11 +198,12 @@ Look at its output directly:
 
 | Item | Value |
 |---|---|
-| DSH desktop host | `@deepseek-ai/dsh-desktop 0.2.0-rc.2`; `@deepseek-ai/dsh-web-app@0.2.1-alpha.1` inside the asar |
-| Profile dependency tree | `@deepseek-ai/* 0.1.5-rc.2` (measured on the maintainer's desktop profile) |
+| DSH desktop host (0.2.x measurement) | `@deepseek-ai/dsh-desktop 0.2.0-rc.2`; `@deepseek-ai/dsh-web-app@0.2.1-alpha.1` inside the asar |
+| DSH 0.3.x adaptation (v1.4.0) | `@deepseek-ai/dsh 0.3.0-rc.2`: all 16 child-plugin Configs validate; both tools' output/parameter schemas pass `assertSupportedJsonSchema` / `assertObjectJsonSchema`; `sessionProjections.getProjections` is used with the old `snapshot` fallback kept |
+| Profile dependency tree | `@deepseek-ai/* 0.1.5-rc.2` (measured on the 0.2.x desktop profile) |
 | OS | Windows (Windows PowerShell **5.1**, not 7) |
 | Node.js | v24.20.0 |
-| How it was verified | Installed into the desktop profile → restarted the desktop app → opened a new session → "任务规划" appeared in the mode selector → each tool inside the mode tested individually |
+| How it was verified | Installed into the desktop profile → restarted the desktop app → opened a new session → "任务规划" appeared in the mode selector → each tool inside the mode tested individually (for 0.3.0-rc.2 the verification is at config/schema level; runtime UI verification is left to a human) |
 
 **Not tested on macOS or Linux.** The shell tool row is platform-switched (`tool-pwsh` / `tool-bash`), so it should
 work in principle — but it has **not been verified**; treat it as unverified.
@@ -232,7 +233,7 @@ work in principle — but it has **not been verified**; treat it as unverified.
   letting that source run arbitrary compositions on your machine.**
 - This repository's bundle ships **exactly one local JavaScript file**
   (`plugins/token-estimator/index.js`, the token estimator): plain ESM, **zero third-party dependencies**, importing
-  only `node:` built-ins. **Read it before installing** (578 lines, commented in Chinese).
+  only `node:` built-ins. **Read it before installing** (581 lines, commented in Chinese).
 - The new flow-chart template (`skills/planning-templates/assets/task-flow.html`) is **completely self-contained**:
   no CDN, no remote fonts, no external script sources; the state you change by clicking is written **only to your
   local browser's `localStorage`** — never uploaded, never fetched.
